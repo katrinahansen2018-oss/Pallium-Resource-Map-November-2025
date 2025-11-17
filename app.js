@@ -54,6 +54,40 @@ const resourcesData = {
       ],
       bestFor: "Healthcare providers serving Chinese patients and families",
       audience: "All healthcare providers"
+    },
+    {
+      id: 104,
+      name: "Taking Ownership Module",
+      type: "Online Interactive Learning Module",
+      description: "Free, interactive introductory module providing an overview of the palliative care approach and how health care professionals from any discipline can integrate primary-level palliative care into their daily work. Gives you a sense of the rich content and engaging nature of Pallium's LEAP courseware.",
+      format: ["Online Self-Directed"],
+      access: "Free access on Pallium website",
+      cost: "FREE",
+      costType: "free",
+      duration: "~40 minutes",
+      features: [
+        "Define the palliative care approach",
+        "Identify patients who would benefit from palliative care earlier",
+        "Activate palliative care earlier in the illness trajectory",
+        "Expand your role in providing palliative care"
+      ],
+      learningObjectives: [
+        "Define the palliative care approach",
+        "Identify patients who would benefit from palliative care earlier",
+        "Activate palliative care earlier in the illness trajectory",
+        "Expand your role in providing palliative care"
+      ],
+      topics: [
+        "What is palliative care",
+        "Overcoming stigma around palliative care",
+        "Early identification of patients",
+        "Activating care earlier in illness trajectory",
+        "Language and tools (PPS, Gold Standards Framework)",
+        "Illness trajectories"
+      ],
+      link: "https://www.pallium.ca/resource/taking-ownership/",
+      bestFor: "All health care professionals seeking an introduction to palliative care approach",
+      audience: "All health care professionals, interprofessional teams, learners"
     }
   ],
   "Community & Caregiver Support": [
@@ -846,7 +880,7 @@ function showResourceDetails(resource) {
   const featuresList = resource.features.map(f => `<li>${f}</li>`).join('');
   const formatList = resource.format.join(', ');
   
-  body.innerHTML = `
+  let detailsHTML = `
     <div class="detail-section">
       <div class="detail-label">Type</div>
       <div class="detail-content">${resource.type}</div>
@@ -861,7 +895,19 @@ function showResourceDetails(resource) {
       <div class="detail-label">Format</div>
       <div class="detail-content">${formatList}</div>
     </div>
-    
+  `;
+  
+  // Add duration if available
+  if (resource.duration) {
+    detailsHTML += `
+    <div class="detail-section">
+      <div class="detail-label">Duration</div>
+      <div class="detail-content">${resource.duration}</div>
+    </div>
+    `;
+  }
+  
+  detailsHTML += `
     <div class="detail-section">
       <div class="detail-label">Access Method</div>
       <div class="detail-content">${resource.access}</div>
@@ -871,7 +917,35 @@ function showResourceDetails(resource) {
       <div class="detail-label">Cost</div>
       <div class="detail-content">${resource.cost}</div>
     </div>
-    
+  `;
+  
+  // Add learning objectives if available
+  if (resource.learningObjectives && resource.learningObjectives.length > 0) {
+    const objectivesList = resource.learningObjectives.map(obj => `<li>${obj}</li>`).join('');
+    detailsHTML += `
+    <div class="detail-section">
+      <div class="detail-label">Learning Objectives</div>
+      <div class="detail-content">
+        <ul>${objectivesList}</ul>
+      </div>
+    </div>
+    `;
+  }
+  
+  // Add topics covered if available
+  if (resource.topics && resource.topics.length > 0) {
+    const topicsList = resource.topics.map(topic => `<li>${topic}</li>`).join('');
+    detailsHTML += `
+    <div class="detail-section">
+      <div class="detail-label">Topics Covered</div>
+      <div class="detail-content">
+        <ul>${topicsList}</ul>
+      </div>
+    </div>
+    `;
+  }
+  
+  detailsHTML += `
     <div class="detail-section">
       <div class="detail-label">Key Features</div>
       <div class="detail-content">
@@ -889,6 +963,20 @@ function showResourceDetails(resource) {
       <div class="detail-content">${resource.audience}</div>
     </div>
   `;
+  
+  // Add link if available
+  if (resource.link) {
+    detailsHTML += `
+    <div class="detail-section">
+      <div class="detail-label">Access Link</div>
+      <div class="detail-content">
+        <a href="${resource.link}" target="_blank" style="color: var(--color-primary); text-decoration: underline;">Access ${resource.name}</a>
+      </div>
+    </div>
+    `;
+  }
+  
+  body.innerHTML = detailsHTML;
   
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
